@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Loop Practice</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; color: #1a1a2e; }
+  header { background: #1a1a2e; color: #fff; padding: 1rem 2rem; text-align: center; }
+  header h1 { font-size: 1.5rem; font-weight: 600; }
+  header p { font-size: 0.9rem; opacity: 0.7; margin-top: 0.25rem; }
+  .container { max-width: 900px; margin: 1.5rem auto; padding: 0 1rem; }
+  .problem-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .problem-nav button {
+    width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 2px solid #1a1a2e;
+    background: #fff; color: #1a1a2e; font-weight: 700; cursor: pointer; font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .problem-nav button:hover { background: #e0e0e0; }
+  .problem-nav button.active { background: #1a1a2e; color: #fff; }
+  .card { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 1.5rem; margin-bottom: 1.5rem; }
+  .card h2 { font-size: 1.1rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+  .problem-desc { font-size: 0.95rem; line-height: 1.5; margin-bottom: 1rem; }
+  .hint { background: #fff3cd; border-left: 4px solid #ffc107; padding: 0.5rem 0.75rem; margin-bottom: 1rem; font-size: 0.85rem; border-radius: 0 4px 4px 0; }
+  label { font-weight: 600; display: block; margin-bottom: 0.4rem; font-size: 0.9rem; }
+  textarea {
+    width: 100%; min-height: 160px; font-family: 'Courier New', monospace; font-size: 0.95rem;
+    padding: 0.75rem; border: 2px solid #ddd; border-radius: 6px; resize: vertical;
+    line-height: 1.5; tab-size: 4; background: #fafafa;
+  }
+  textarea:focus { outline: none; border-color: #1a1a2e; }
+  .expected-output { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; padding: 0.75rem; font-family: 'Courier New', monospace; font-size: 0.85rem; white-space: pre; overflow-x: auto; margin-bottom: 1rem; max-height: 200px; overflow-y: auto; }
+  .btn-row { display: flex; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap; }
+  .btn {
+    padding: 0.6rem 1.25rem; border: none; border-radius: 6px; font-size: 0.9rem;
+    font-weight: 600; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-primary { background: #1a1a2e; color: #fff; }
+  .btn-primary:hover { background: #16213e; }
+  .btn-secondary { background: #6c757d; color: #fff; }
+  .btn-secondary:hover { background: #5a6268; }
+  .btn-success { background: #28a745; color: #fff; }
+  .btn-success:hover { background: #218838; }
+  .solution-box {
+    margin-top: 1rem; background: #e8f5e9; border: 2px solid #28a745; border-radius: 6px;
+    padding: 0.75rem; font-family: 'Courier New', monospace; font-size: 0.9rem;
+    white-space: pre; overflow-x: auto; display: none;
+  }
+  .solution-box.visible { display: block; }
+  .result-msg { margin-top: 0.75rem; padding: 0.5rem 0.75rem; border-radius: 6px; font-weight: 600; font-size: 0.9rem; display: none; }
+  .result-msg.correct { display: block; background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+  .result-msg.incorrect { display: block; background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+  .difficulty { display: inline-block; font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 10px; font-weight: 600; margin-left: 0.5rem; vertical-align: middle; }
+  .difficulty.easy { background: #d4edda; color: #155724; }
+  .difficulty.medium { background: #fff3cd; color: #856404; }
+  .difficulty.hard { background: #f8d7da; color: #721c24; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Python Loop Practice</h1>
+  <p>Write Python code using for loops to solve each problem</p>
+</header>
+<div class="container">
+  <div class="problem-nav" id="nav"></div>
+  <div id="problem-area"></div>
+</div>
+<script>
+const problems = [
+  {
+    title: "Print 0 to 7",
+    difficulty: "easy",
+    desc: "Use a <code>for</code> loop with <code>range()</code> to print the numbers 0 through 7, each on its own line.",
+    hint: "range(n) gives you the numbers 0, 1, 2, ..., up to but not including n.",
+    expected: Array.from({length:8},(_,i)=>i).join("\n"),
+    solution: "for i in range(8):\n    print(i)"
+  },
+  {
+    title: "Print 5 to 15",
+    difficulty: "easy",
+    desc: "Use a <code>for</code> loop to print the numbers 5 through 15, each on its own line.",
+    hint: "range() can take a start and stop value: range(start, stop). Remember, stop is not included.",
+    expected: Array.from({length:11},(_,i)=>i+5).join("\n"),
+    solution: "for i in range(5, 16):\n    print(i)"
+  },
+  {
+    title: "Multiples of 5",
+    difficulty: "easy",
+    desc: "Print the multiples of 5 from 5 to 50 (inclusive), each on its own line. (5, 10, 15, ...)",
+    hint: "range() can take a third argument for step size: range(start, stop, step)",
+    expected: Array.from({length:10},(_,i)=>(i+1)*5).join("\n"),
+    solution: "for i in range(5, 51, 5):\n    print(i)"
+  },
+  {
+    title: "Print Cubes",
+    difficulty: "easy",
+    desc: "Print the cube of each number from 1 to 6, each on its own line. (1, 8, 27, ...)",
+    hint: "Use the ** operator to raise a number to a power. A cube is the third power.",
+    expected: Array.from({length:6},(_,i)=>Math.pow(i+1,3)).join("\n"),
+    solution: "for i in range(1, 7):\n    print(i ** 3)"
+  },
+  {
+    title: "Sum of 1 to 20",
+    difficulty: "medium",
+    desc: "Calculate the sum of the numbers 1 through 20 using a loop and an accumulator variable. Print only the final sum.",
+    hint: "Create a variable before the loop (e.g. total = 0), then add to it inside the loop.",
+    expected: "210",
+    solution: "total = 0\nfor i in range(1, 21):\n    total = total + i\nprint(total)"
+  },
+  {
+    title: "Sum of Cubes",
+    difficulty: "medium",
+    desc: "Calculate the sum of the cubes of 1 through 5 and print the final result. (1 + 8 + 27 + 64 + 125)",
+    hint: "Combine the accumulator pattern with the ** operator.",
+    expected: "225",
+    solution: "total = 0\nfor i in range(1, 6):\n    total = total + i ** 3\nprint(total)"
+  },
+  {
+    title: "Product of 2 to 7",
+    difficulty: "medium",
+    desc: "Calculate the product of the numbers 2 through 7 (2 &times; 3 &times; 4 &times; 5 &times; 6 &times; 7) and print the result.",
+    hint: "Like a sum accumulator, but start at 1 and multiply instead of add.",
+    expected: "5040",
+    solution: "product = 1\nfor i in range(2, 8):\n    product = product * i\nprint(product)"
+  },
+  {
+    title: "Doubling Pattern",
+    difficulty: "hard",
+    desc: "Start with <code>value = 1</code>. Use a loop that runs 8 times to print the current value, then double it. You should see: 1, 2, 4, 8, 16, ...",
+    hint: "Print the value first, then update it by multiplying by 2. The variable changes each time through the loop.",
+    expected: [1,2,4,8,16,32,64,128].join("\n"),
+    solution: "value = 1\nfor i in range(8):\n    print(value)\n    value = value * 2"
+  },
+  {
+    title: "Build a List of Multiples of 3",
+    difficulty: "medium",
+    desc: "Create an empty list, then use a loop to append the multiples of 3 from 3 to 30. After the loop, print the list.",
+    hint: "Use .append() to add items to a list. Think about what range values give you 3, 6, 9, ..., 30.",
+    expected: "[" + Array.from({length:10},(_,i)=>(i+1)*3).join(", ") + "]",
+    solution: "multiples = []\nfor i in range(3, 31, 3):\n    multiples.append(i)\nprint(multiples)"
+  },
+  {
+    title: "Build a List of Powers of 2",
+    difficulty: "medium",
+    desc: "Create an empty list, then use a loop to append the first 8 powers of 2 (2<sup>0</sup> through 2<sup>7</sup>). After the loop, print the list.",
+    hint: "2 ** 0 is 1, 2 ** 1 is 2, 2 ** 2 is 4, and so on. Use i as the exponent.",
+    expected: "[" + Array.from({length:8},(_,i)=>Math.pow(2,i)).join(", ") + "]",
+    solution: "powers = []\nfor i in range(8):\n    powers.append(2 ** i)\nprint(powers)"
+  },
+  {
+    title: "Loop Over a List",
+    difficulty: "easy",
+    desc: "Given the list <code>colors = [\"red\", \"blue\", \"green\", \"yellow\"]</code>, loop over it and print each color on its own line.",
+    hint: "You can loop directly over a list: for item in my_list:",
+    expected: "red\nblue\ngreen\nyellow",
+    solution: 'colors = ["red", "blue", "green", "yellow"]\nfor color in colors:\n    print(color)'
+  }
+];
+
+let current = 0;
+const nav = document.getElementById("nav");
+const area = document.getElementById("problem-area");
+
+// Build nav buttons
+problems.forEach((_, i) => {
+  const btn = document.createElement("button");
+  btn.textContent = i + 1;
+  btn.addEventListener("click", () => loadProblem(i));
+  nav.appendChild(btn);
+});
+
+function loadProblem(index) {
+  current = index;
+  // Update nav
+  nav.querySelectorAll("button").forEach((b, i) => b.classList.toggle("active", i === index));
+
+  const p = problems[index];
+  const savedCode = localStorage.getItem("loop-practice-" + index) || "";
+
+  area.innerHTML = `
+    <div class="card">
+      <h2>Problem ${index + 1}: ${p.title}
+        <span class="difficulty ${p.difficulty}">${p.difficulty}</span>
+      </h2>
+      <p class="problem-desc">${p.desc}</p>
+      <div class="hint">${p.hint}</div>
+      <label>Expected Output:</label>
+      <div class="expected-output">${escapeHtml(p.expected)}</div>
+      <label for="code-editor">Your Code:</label>
+      <textarea id="code-editor" spellcheck="false" placeholder="Write your Python code here...">${escapeHtml(savedCode)}</textarea>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="checkAnswer()">Check Answer</button>
+        <button class="btn btn-secondary" onclick="toggleSolution()">Show Solution</button>
+        <button class="btn btn-success" onclick="clearCode()">Clear</button>
+      </div>
+      <div class="result-msg" id="result"></div>
+      <div class="solution-box" id="solution">${escapeHtml(p.solution)}</div>
+    </div>`;
+
+  // Save code as user types
+  document.getElementById("code-editor").addEventListener("input", function() {
+    localStorage.setItem("loop-practice-" + current, this.value);
+  });
+
+  // Handle tab key in textarea
+  document.getElementById("code-editor").addEventListener("keydown", function(e) {
+    if (e.key === "Tab") {
+      e.preventDefault();
+      const start = this.selectionStart;
+      const end = this.selectionEnd;
+      this.value = this.value.substring(0, start) + "    " + this.value.substring(end);
+      this.selectionStart = this.selectionEnd = start + 4;
+      localStorage.setItem("loop-practice-" + current, this.value);
+    }
+  });
+}
+
+function normalize(str) {
+  return str.replace(/\r\n/g, "\n").replace(/\t/g, "    ").split("\n")
+    .map(line => line.trimEnd()).join("\n").trim();
+}
+
+function checkAnswer() {
+  const code = normalize(document.getElementById("code-editor").value);
+  const solution = normalize(problems[current].solution);
+  const result = document.getElementById("result");
+
+  if (code === solution) {
+    result.className = "result-msg correct";
+    result.textContent = "Correct! Your code matches the solution.";
+  } else {
+    result.className = "result-msg incorrect";
+    result.textContent = "Not quite \u2014 your code doesn't match the expected solution. Check spacing and syntax, or click \"Show Solution\" to compare.";
+  }
+}
+
+function toggleSolution() {
+  const box = document.getElementById("solution");
+  const btn = event.target;
+  if (box.classList.contains("visible")) {
+    box.classList.remove("visible");
+    btn.textContent = "Show Solution";
+  } else {
+    box.classList.add("visible");
+    btn.textContent = "Hide Solution";
+  }
+}
+
+function clearCode() {
+  document.getElementById("code-editor").value = "";
+  localStorage.setItem("loop-practice-" + current, "");
+  const result = document.getElementById("result");
+  result.className = "result-msg";
+  result.textContent = "";
+}
+
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+// Load first problem
+loadProblem(0);
+</script>
+</body>
+</html>
